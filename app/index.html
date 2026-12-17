@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-edition="public">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Historical timeline · Burnham Yard</title>
+  <meta name="description" content="Explore Burnham Yard in Denver through dated records of the land, the rail shops and the 2026 proposals. Search by era, feature or source.">
+  <link rel="stylesheet" href="./public-timeline.css">
+  <script type="module" src="./public-timeline.mjs"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#archive">Skip to timeline</a>
+  <header>
+    <div class="wrap masthead">
+      <div class="brand">
+        <svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="4" d="M3 37V1M13 37V1M13 25L31 2M13 35L31 12"/>
+        </svg>
+        <div>Burnham Yard <span>Denver, Colorado</span></div>
+      </div>
+      <nav aria-label="Explore Burnham Yard">
+        <a href="./district.html">District plan</a>
+        <a class="walk" href="./proposal.html">3D walkthrough<span class="sr"> of the proposed district</span> <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="title">
+      <div>
+        <h1>Historical timeline</h1>
+        <p>From the South Platte confluence to the rail shops and the 2026 proposals.</p>
+      </div>
+      <svg viewBox="0 0 365 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M0 64H365M0 72H365M52 64C104 64 107 24 157 24H365M52 72C104 72 107 32 157 32H365"/>
+        <path d="M192 64C231 64 236 32 274 32M192 72C239 72 244 32 282 32M131 72C172 72 173 92 215 92H365"/>
+        <g fill="var(--paper)" stroke="var(--rust)" stroke-width="3">
+          <circle cx="51" cy="68" r="7"/><circle cx="158" cy="28" r="7"/>
+          <circle cx="278" cy="28" r="7"/><circle cx="330" cy="68" r="7"/>
+        </g>
+      </svg>
+    </div>
+    <section id="archive" aria-labelledby="records-title" tabindex="-1">
+      <h2 id="records-title" class="sr">Timeline records</h2>
+      <div id="history-panel">
+        <p role="status"><a href="./timeline.json">Open timeline data</a></p>
+      </div>
+      <div id="unavailable" hidden>
+        <p role="alert">The timeline couldn’t load. You can retry or read the dated records as JSON.</p>
+        <a href="./index.html">Retry</a> · <a href="./timeline.json">Open timeline data</a>
+      </div>
+      <noscript>Enable JavaScript to search the timeline.</noscript>
+    </section>
+    <footer>
+      <details id="about">
+        <summary>About the records</summary>
+        <p>Each entry describes its own time. Present conditions are unverified. Source links open in a new tab. Aerial links go to the imagery catalog.</p>
+      </details>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html><html lang="en" data-edition="public"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burnham Yard in 3D · Denver’s proposed stadium district</title>
+<link rel="canonical" href="https://burnham.sam.ink/app/proposal.html">
+<meta name="description" content="Orbit the stadium, walk from 10th &amp; Osage and compare three phases of the 2026 proposal. An independent model with sources at each stop.">
+<meta property="og:site_name" content="Burnham Yard">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://burnham.sam.ink/app/proposal.html">
+<meta property="og:title" content="Burnham Yard in 3D · Denver’s proposed stadium district">
+<meta property="og:description" content="Orbit the stadium, walk from 10th &amp; Osage and compare three phases of the 2026 proposal. An independent model with sources at each stop.">
+<meta property="og:image" content="https://burnham.sam.ink/app/burnham-yard.jpg">
+<meta property="og:image:secure_url" content="https://burnham.sam.ink/app/burnham-yard.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustrative aerial view of the proposed Burnham Yard district, with the stadium volume, South Lawn, Locomotive Shop and Turntable Green.">
+<meta property="og:video" content="https://burnham.sam.ink/app/burnham-yard.mp4">
+<meta property="og:video:secure_url" content="https://burnham.sam.ink/app/burnham-yard.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="960">
+<meta property="og:video:height" content="540">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Burnham Yard in 3D · Denver’s proposed stadium district">
+<meta name="twitter:description" content="Orbit the stadium, walk from 10th &amp; Osage and compare three phases of the 2026 proposal. An independent model with sources at each stop.">
+<meta name="twitter:image" content="https://burnham.sam.ink/app/burnham-yard.jpg">
+<meta name="twitter:image:alt" content="Illustrative aerial view of the proposed Burnham Yard district, with the stadium volume, South Lawn, Locomotive Shop and Turntable Green.">
+<link rel="stylesheet" href="proposal.css"><script type="module" src="proposal.mjs"></script>
+</head><body>
+<main id="scene">
+<canvas tabindex="0" aria-label="Proposed district. Drag or arrow keys to turn. WASD to move. F to fly, G to walk, O to orbit. Space to jump. Double Space to fly. Home to reset."></canvas>
+<div id="thumb" hidden aria-hidden="true"><i></i></div>
+<div id="gesture" role="status" hidden></div>
+<nav id="citations" aria-label="Visible feature sources"></nav>
+</main>
+<header><a href="./index.html">← Timeline</a><div><strong>Burnham Yard</strong> <span>Aug IMP + Dec city draft · 2026 · Illustrative</span></div><button id="settings" aria-haspopup="dialog">Controls<small id="modeName"></small></button><button id="info">Sources</button></header>
+<div id="loading" role="status">Building the district…</div>
+<div id="bottom"><div id="hud" hidden>
+<div id="place"><button id="mapButton" aria-controls="map" aria-expanded="false"><b>⌖</b> <span id="region" aria-live="polite"></span></button><button id="north" title="Face north" aria-label="Face north">N</button></div>
+<div id="map" hidden><canvas id="mini" width="640" height="820" aria-label="North-up district map. Click to move."></canvas><a href="./district.html">Plan &amp; documents ↗</a></div>
+<div id="phases" role="group" aria-label="Show development through phase">
+<button value="1" aria-pressed="true">Phase 1</button><button value="2-3" aria-pressed="false">Phases 2–3</button><button value="full" aria-pressed="false">Full buildout</button>
+</div>
+</div>
+</div>
+<button id="creditsButton" aria-label="Map credits and attribution" aria-haspopup="dialog" aria-controls="credits" title="Map credits">
+<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path stroke-linecap="round" d="M12 11v5M12 7.5v.3"/></svg>
+<span aria-hidden="true">© OpenStreetMap contributors · © OpenMapTiles</span>
+</button>
+<dialog id="credits" aria-labelledby="creditsTitle"><form method="dialog"><button>Close</button></form>
+<h2 id="creditsTitle">Map credits</h2>
+<p>Tryba Architects / Denver Broncos · Concept study</p>
+<p>Protomaps · Dec 2026</p>
+<p>Approximate alignment · USGS 3DEP, May–June 2020</p>
+<p id="streetCredit">Protomaps · Streets and river</p>
+<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL ↗</a>
+<a href="https://openmaptiles.org/" target="_blank" rel="noopener">Trail fallback · © OpenMapTiles ↗</a>
+<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">OpenMapTiles schema · CC BY 4.0 ↗</a>
+</dialog>
+<dialog id="options"><form method="dialog"><button>Close</button></form><h2>Controls</h2><p><a href="./burnham-yard.mp4" target="_blank" rel="noopener">Full buildout · 16-second orbit ↗</a></p>
+<fieldset id="navigation"><legend>Move around</legend>
+<div id="modes" role="group" aria-label="Camera mode">
+<button value="orbit" aria-pressed="true">Orbit</button>
+<button value="walk" aria-pressed="false">Walk</button>
+<button value="fly" aria-pressed="false">Fly</button>
+</div>
+<small class="touchHelp">Orbit with one finger. Pan or pinch with two. Double-tap to zoom in. Tap the location to open the map.</small>
+<small class="touchHelp">Walk or fly with your left thumb. Look around with your right. Aim up or down to climb or descend in flight.</small>
+<button id="homeView">↺ Reset view</button></fieldset>
+<fieldset><legend>Development · August 2026</legend>
+<small>Buildings, streets and planting · Approximate</small>
+<label><input id="forms" type="checkbox" checked> Detailed building forms · inferred</label></fieldset>
+<fieldset><legend>Stadium · view-plane scenarios</legend>
+<label><input name="limit" id="limited" type="radio" checked> No exemption · 208 ft</label>
+<label><input name="limit" id="exempt" type="radio"> If approved · <output id="height">250</output> ft</label>
+<input id="range" aria-label="Exemption scenario height in feet" type="range" min="250" max="300" step="5" value="250">
+<small>Earlier concepts · Final height unresolved</small></fieldset>
+<fieldset><legend>Event use &amp; South Lawn</legend>
+<label>Bike route <select id="route"><option value="december">December · Direct, inferred</option><option value="august">August · IMP curve</option></select></label>
+<label>District use <select id="use"><option value="0">Everyday</option><option value="1">Game day</option><option value="2">Game day + South Lawn parking</option></select></label></fieldset>
+<p><label><input type="checkbox" id="dots" checked> Source dots</label> <label><input type="checkbox" id="texture" checked> Tryba samples</label> <label><input type="checkbox" id="dusk"> Movie night</label></p>
+<label><input id="equipment" type="checkbox"> Example rail signals &amp; gates · reloads view</label><details><summary>Keyboard shortcuts</summary><p>WASD to move · Drag or arrows to look · Q for speed · Space to jump · Double Space to fly or land · Space up · Shift down</p>
+<p>F fly · G walk · O orbit · R turn 180° · N north. Zoom with pinch, scroll or + and −. Home resets. Use [ and ] to compare phases.</p></details>
+</dialog>
+<dialog id="sources"><form method="dialog"><button>Close</button></form><h2 id="name"></h2><p id="note"></p><div id="links"></div><a id="lidar" target="_blank" rel="noopener" hidden>2020 lidar · Approximate location ↗</a>
+<details><summary>Development phases · August 2026</summary>
+<p>Building and parking stages follow the Broncos slides. Stall layout, dimensions and deck markings illustrate potential use. No capacity is specified. IMP p. 65 controls streets and planting. Blue work appears from Phases 2–3 here. Exact timing is open. The IMP groups later development together. The northwest Turntable block follows slide 9 here. IMP p. 65 places it later. The 12th promenade follows the later IMP designation. The trail stays beside the future service road as in slide 9. </p>
+<div id="phaseLinks"></div></details>
+<details><summary>December plan · Maps &amp; policies</summary><div id="december"></div></details>
+<details><summary>Stadium · height scenarios</summary>
+<p>The 208 ft cap in the earlier section and the later 250–300 ft envelope are illustrative comparisons. The August IMP defers heights to zoning. Denver recommends considering a view-plane amendment. No exemption or final height verified.</p>
+<a target="_blank" href="https://denvergov.org/files/assets/public/v/1/community-planning-and-development/documents/planning/projects/burnham-yard/burnhamyard_ldr-pre-app.pdf#page=25">Nov 2025 · Section ↗</a>
+<a target="_blank" href="https://www.denvergov.org/files/assets/public/v/1/community-planning-and-development/documents/planning/projects/burnham-yard/burnham_yard_imp_1st_submission.pdf#page=13">Mar 2026 · Massing ↗</a>
+<a target="_blank" href="https://www.denvergov.org/files/assets/public/v/1/community-planning-and-development/documents/planning/projects/burnham-yard/by_review_draft_planning_board_final.pdf#page=61">Dec 2026 · D2.F ↗</a></details>
+<details><summary>Design &amp; assumptions</summary><p>August 17 IMP, pp. 9, 39–43, 50–54, 65. Example footprints, heights, façades, plantings, lighting and viewpoints. The stadium is a diagram. <span class="editions">Independent visualization. The Tryba images below open on the Broncos site. Architectural finishes are illustrative.</span></p><div id="gallery"></div></details>
+<details><summary>City policy · December 2026</summary><p>Planning Board approval Dec 2. Council vote scheduled Jan 4, 2027. Adoption unverified. Dates reported separately from the city draft. The October concept on p. 88 identifies Burnham Parkway as a mixed-use arterial, 8th as a collector and Turntable Lane as a shared street from 7th to 10th. The 52 ft section north of 8th follows August. The southern shared link follows the concept around the green. Blue dashes mark street priorities, green a possible trail extension. Rail crossings remain unresolved (p. 84).</p><a target="_blank" href="https://www.denvergov.org/files/assets/public/v/1/community-planning-and-development/documents/planning/projects/burnham-yard/by_review_draft_planning_board_final.pdf#page=88">December city plan ↗</a></details>
+<details><summary>Map credits &amp; data</summary><p><a href="./context.json">Surrounding footprints · ODbL</a><a href="./protomaps.json">Street extract · ODbL</a>Protomaps z15 supplies the bridge and west ramp locations. Missing trail links use the local Waymorphic z14 fallback, © OpenMapTiles (CC BY 4.0) and © OpenStreetMap contributors (ODbL). The dates of the map features and the vertical profile are unverified.</p><a href="https://openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 ↗</a></details>
+<details><summary>Alignment &amp; controls</summary><p>Plan-local scale from IMP p. 50. Eight street checks give 1.70 m RMS offset. <span class="editions">Protomaps footprints and streets © OpenStreetMap contributors, ODbL, 16 Dec 2026 extract. Heights use map attributes or approximate differences between observed USGS 3DEP surfaces and nearby ground from May–June 2020. Flat footprints lack supported heights. Dates differ. No endorsement implied.</span> No current survival claim.</p><p>Drag to turn. WASD to move. Q for speed. Keyboard arrows to look. F fly · G walk · O orbit · R turn 180° · N north. Zoom with pinch, scroll or + and −. Home resets the view.</p><a target="_blank" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a></details>
+</dialog></body></html>
